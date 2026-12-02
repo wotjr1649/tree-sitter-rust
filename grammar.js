@@ -1455,6 +1455,7 @@ module.exports = grammar({
       field('type', choice(
         $._type_identifier,
         $.scoped_type_identifier,
+        alias($.generic_type_with_turbofish, $.generic_type),
       )),
       '{',
       sepBy(',', choice($.field_pattern, $.remaining_field_pattern)),
