@@ -244,3 +244,38 @@ false;
     (boolean_literal))
   (expression_statement
     (boolean_literal)))
+
+================================================================================
+Unicode escapes with up to six hex digits (Reference: tokens, UNICODE_ESCAPE)
+================================================================================
+
+'\u{10FFFF}';
+"\u{1_0FF_FF}";
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (char_literal))
+  (expression_statement
+    (string_literal
+      (escape_sequence))))
+
+================================================================================
+Unicode escapes with more than six hex digits are errors (Reference: tokens, UNICODE_ESCAPE)
+================================================================================
+
+'\u{1234567}';
+"\u{0000000}";
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (ERROR
+    (UNEXPECTED '7')
+    (integer_literal))
+  (empty_statement)
+  (ERROR
+    (UNEXPECTED '0')
+    (integer_literal))
+  (empty_statement))

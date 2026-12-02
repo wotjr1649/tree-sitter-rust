@@ -9295,7 +9295,7 @@
                           },
                           {
                             "type": "PATTERN",
-                            "value": "u\\{[0-9a-fA-F][0-9a-fA-F_]*\\}"
+                            "value": "u\\{([0-9a-fA-F]_*){1,6}\\}"
                           },
                           {
                             "type": "PATTERN",
@@ -9345,7 +9345,7 @@
               },
               {
                 "type": "PATTERN",
-                "value": "u\\{[0-9a-fA-F][0-9a-fA-F_]*\\}"
+                "value": "u\\{([0-9a-fA-F]_*){1,6}\\}"
               },
               {
                 "type": "PATTERN",
