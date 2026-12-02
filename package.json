@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-rust",
-  "version": "0.24.2",
+  "version": "1.0.0",
   "description": "Rust grammar for tree-sitter",
   "repository": "https://github.com/wotjr1649/tree-sitter-rust",
   "license": "MIT",

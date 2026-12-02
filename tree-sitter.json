@@ -21,7 +21,7 @@
     }
   ],
   "metadata": {
-    "version": "0.24.2",
+    "version": "1.0.0",
     "license": "MIT",
     "description": "Rust grammar for tree-sitter",
     "authors": [
