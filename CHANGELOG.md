@@ -14,6 +14,7 @@ Releases before this repository's own are the upstream tree-sitter/tree-sitter-r
 - `<=` after a type cast (`i as T <= f`) is a comparison instead of the start of type arguments. Fix by Per Larsen ([upstream #312](https://github.com/tree-sitter/tree-sitter-rust/pull/312)).
 - `~` is accepted in macro token trees. Fix by mrorigo ([upstream #317](https://github.com/tree-sitter/tree-sitter-rust/pull/317)).
 - Attributes on struct pattern fields (`S { #[cfg(x)] a, .. }`). Fix by nrohilla-fibonacci ([upstream #319](https://github.com/tree-sitter/tree-sitter-rust/pull/319)).
+- Unit structs with a where clause (`struct S<T> where T: Copy;`). Fix by may ([upstream #271](https://github.com/tree-sitter/tree-sitter-rust/pull/271)).
 
 ### Additions
 
