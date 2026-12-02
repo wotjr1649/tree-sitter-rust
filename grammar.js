@@ -1690,7 +1690,8 @@ module.exports = grammar({
     super: _ => 'super',
     crate: _ => 'crate',
 
-    metavariable: _ => seq('$', /[a-zA-Z_]\w*/),
+    // The name is IDENTIFIER_OR_KEYWORD or RAW_IDENTIFIER (Reference: macros-by-example, MacroMatch).
+    metavariable: _ => seq('$', /(r#)?[_\p{XID_Start}]\p{XID_Continue}*/),
   },
 });
 

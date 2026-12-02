@@ -9785,7 +9785,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "[a-zA-Z_]\\w*"
+          "value": "(r#)?[_\\p{XID_Start}]\\p{XID_Continue}*"
         }
       ]
     }
