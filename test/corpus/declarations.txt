@@ -2690,3 +2690,34 @@ unsafe extern "C" {
         (array_type
           (primitive_type)
           (integer_literal))))))
+
+================================================================================
+The weak keyword safe as an identifier (Reference: keywords, weak keywords)
+================================================================================
+
+safe(1);
+safe = 2;
+safe.x();
+let safe = 3;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        (integer_literal))))
+  (expression_statement
+    (assignment_expression
+      left: (identifier)
+      right: (integer_literal)))
+  (expression_statement
+    (call_expression
+      function: (field_expression
+        value: (identifier)
+        field: (field_identifier))
+      arguments: (arguments)))
+  (let_declaration
+    pattern: (identifier)
+    value: (integer_literal)))
