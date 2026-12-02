@@ -28,6 +28,7 @@ Planned as v1.0.0, this repository's first release (not tagged yet).
 - Whitespace is the Rust Reference's Pattern_White_Space set (U+0085, U+200E, U+200F, U+2028 and U+2029 separate tokens). The external scanner classifies digits, identifier characters and whitespace itself instead of with the C library's locale-dependent `isw*` functions, so trees no longer depend on the platform. Literal suffixes may start with a non-ASCII XID_Start character, and a `\u{...}` escape must start with a hex digit.
 - Struct patterns accept generic arguments on the last path segment (`let Foo::<T> { a } = x;`), as tuple struct patterns already did (Reference: patterns, struct patterns).
 - A `\u{...}` escape in character and string literals accepts at most six hex digits (Reference: tokens, UNICODE_ESCAPE); longer escapes are errors.
+- A metavariable name is any identifier or keyword, including non-ASCII identifiers and raw identifiers (`$é`, `$r#type`), as MacroMatch in the Reference allows (macros-by-example).
 
 ### Additions
 

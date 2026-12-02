@@ -25,9 +25,3 @@ literal suffixes) use the exact XID properties.
 - The value of a `\u{...}` escape is not checked: escapes above U+10FFFF and surrogates are accepted
   ([tokens](https://doc.rust-lang.org/reference/tokens.html), UNICODE_ESCAPE).
 - The form `\uXXXX` without braces, which Rust does not have, is accepted in character and string literals.
-
-## Macros
-
-- A metavariable's name matches ASCII `[a-zA-Z_][a-zA-Z0-9_]*`. The Reference allows any identifier or keyword except
-  `crate`, and raw identifiers ([macros-by-example](https://doc.rust-lang.org/reference/macros-by-example.html),
-  MacroMatch).
