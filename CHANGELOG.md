@@ -24,6 +24,7 @@ Releases before this repository's own are the upstream tree-sitter/tree-sitter-r
 - Underscores in `\u{...}` escapes of character and string literals (`'\u{1_F600}'`). Fix by Antonin Delpeuch ([upstream #283](https://github.com/tree-sitter/tree-sitter-rust/pull/283)).
 - `..*x` is a prefix range over a dereference instead of `(..) * x`. Fix by Djamel BOUGOUFFA ([upstream #305](https://github.com/tree-sitter/tree-sitter-rust/pull/305)).
 - Whitespace is the Rust Reference's Pattern_White_Space set (U+0085, U+200E, U+200F, U+2028 and U+2029 separate tokens). The external scanner classifies digits, identifier characters and whitespace itself instead of with the C library's locale-dependent `isw*` functions, so trees no longer depend on the platform. Literal suffixes may start with a non-ASCII XID_Start character, and a `\u{...}` escape must start with a hex digit.
+- Struct patterns accept generic arguments on the last path segment (`let Foo::<T> { a } = x;`), as tuple struct patterns already did (Reference: patterns, struct patterns).
 
 ### Additions
 

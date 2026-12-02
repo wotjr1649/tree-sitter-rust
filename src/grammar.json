@@ -8611,6 +8611,15 @@
               {
                 "type": "SYMBOL",
                 "name": "scoped_type_identifier"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "generic_type_with_turbofish"
+                },
+                "named": true,
+                "value": "generic_type"
               }
             ]
           }
