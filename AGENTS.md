@@ -18,6 +18,8 @@ adopted. Rust code uses it through `bindings/rust` as a git dependency, with the
 - The ABI is in `ci/tree-sitter-abi.txt`; the CI generate command reads it. Binding runtime lower bounds are in the
   binding manifests (for Rust, the `tree-sitter` dev-dependency and `tree-sitter-language` in `Cargo.toml`).
   Changing the ABI or a runtime lower bound needs the owner's approval and a major release.
+- CI's node types contract (`scripts/check-node-types.mjs`) compares `src/node-types.json` with the pull request's
+  base. A failure is a breaking schema change: it needs the owner's approval, a major release and migration notes.
 - Releases are `vMAJOR.MINOR.PATCH` tags; the latest is the highest `v*` tag (`git ls-remote --tags --sort=-v:refname
   origin 'v*'`; no GitHub Release is required here). Record every change under `Unreleased` in `CHANGELOG.md` and
   every release there.

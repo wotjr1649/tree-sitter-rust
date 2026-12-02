@@ -26,6 +26,19 @@ tree-sitter-rust = { git = "https://github.com/wotjr1649/tree-sitter-rust", rev 
 
 `tree_sitter_rust::LANGUAGE` is the language (see `bindings/rust/lib.rs`).
 
+## What is tested
+
+Only the C parser and the Rust binding are verified here:
+
+- `tree-sitter test` runs the corpus in `test/corpus` on Linux, macOS and Windows. CI also fuzzes the corpus and parses
+  pinned commits of bitflags, libc, regex, serde and tokio, where only two intentionally invalid libc files may fail.
+- CI checks that `src/` is exactly the pinned CLI's output, and that `src/node-types.json` keeps every node kind, field,
+  child type and supertype subtype of the pull request's base (`scripts/check-node-types.mjs`).
+- `cargo test` builds the Rust binding and loads the language with the `tree-sitter` crate 0.27.
+
+The Python, Go and Swift bindings are built and their template smoke tests run in CI, but they are not otherwise
+maintained or verified here. The Node binding is not tested.
+
 ## Features
 
 - **Speed** — When initially parsing a file, `tree-sitter-rust` takes around two to three times

@@ -5,6 +5,8 @@ Releases before this repository's own are the upstream tree-sitter/tree-sitter-r
 
 ## Unreleased
 
+Planned as v1.0.0, this repository's first release (not tagged yet).
+
 ### Breaking changes
 
 - Whitespace and comments may separate `macro_rules`, `!` and the macro name, and `$` and a metavariable name, as in the Reference (macros-by-example). Approach from upstream PR 297 by Erick Tryzelaar. Migration: the anonymous node `"macro_rules!"` is now two nodes, `"macro_rules"` and `"!"`; queries that match `"macro_rules!"` must match `"macro_rules"` instead (`queries/highlights.scm` is updated). `metavariable` is no longer a leaf: it has an anonymous `"$"` child followed by the hidden name token; its text and range are unchanged, so code that reads a metavariable's text is unaffected unless the source puts whitespace after `$`. `macro_rules` remains usable as an identifier (it is a weak keyword).
@@ -46,3 +48,5 @@ Releases before this repository's own are the upstream tree-sitter/tree-sitter-r
   and ABI, corpus fuzzing and pinned real-world examples. The upstream publishing workflow, funding file and issue
   templates are removed.
 - The Rust binding's `tree-sitter` dev-dependency moves from 0.25 to 0.27.
+- CI checks the node types contract: `src/node-types.json` is compared with the pull request's base and the job fails on removed kinds, fields, children, types or supertype subtypes, lost multiplicity and newly required entries (`scripts/check-node-types.mjs`, from tree-sitter-java).
+- The Go module path, the Go binding test import and the CMake and Make homepage URLs point at this repository (`github.com/wotjr1649/tree-sitter-rust`). The README says what is tested.
