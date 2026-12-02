@@ -35,6 +35,7 @@ Releases before this repository's own are the upstream tree-sitter/tree-sitter-r
 ### Documentation
 
 - `docs/upstream-prs.md` records every open upstream pull request reviewed on 2026-12-02 and the decision taken.
+- `docs/limitations.md`, linked from the README, lists where the grammar knowingly differs from the Rust Reference: the external scanner treats every non-ASCII non-whitespace character as an identifier character, and some invalid escapes and metavariable names are accepted.
 
 ### Build and CI
 

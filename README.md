@@ -9,6 +9,8 @@ Rust grammar for [tree-sitter](https://github.com/tree-sitter/tree-sitter).
 history ([ADR-0001](docs/decisions/ADR-0001-continue-from-upstream.md)). Defects are fixed here, and later upstream
 changes are adopted case by case. See [NOTICE](NOTICE).
 
+Where the grammar knowingly differs from the Rust Reference, see [docs/limitations.md](docs/limitations.md).
+
 It is not published to package registries; the `tree-sitter-rust` packages on crates.io, npm and PyPI belong to the
 upstream repository.
 
