@@ -22,4 +22,7 @@ literal suffixes) use the exact XID properties.
 
 ## Literals
 
-- The form `\uXXXX` without braces, which Rust does not have, is accepted in character and string literals.
+- Escapes are not checked against the literal's kind ([tokens](https://doc.rust-lang.org/reference/tokens.html),
+  QUOTE_ESCAPE, ASCII_ESCAPE, BYTE_ESCAPE): a backslash may be followed by any character (`'\q'`), `\x` escapes up to
+  `\xFF` are accepted in character and string literals (Rust allows `\x00` to `\x7F` there), and `\u{...}` escapes are
+  accepted in byte and byte string literals.

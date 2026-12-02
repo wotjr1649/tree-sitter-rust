@@ -1596,7 +1596,6 @@ module.exports = grammar({
       optional(choice(
         seq('\\', choice(
           /[^xu]/,
-          /u[0-9a-fA-F]{4}/,
           UNICODE_ESCAPE,
           /x[0-9a-fA-F]{2}/,
         )),
@@ -1609,7 +1608,6 @@ module.exports = grammar({
       seq('\\',
         choice(
           /[^xu]/,
-          /u[0-9a-fA-F]{4}/,
           UNICODE_ESCAPE,
           /x[0-9a-fA-F]{2}/,
         ),
