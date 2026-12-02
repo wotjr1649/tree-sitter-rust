@@ -375,3 +375,62 @@ macro_rules! m {
           (token_repetition
             (metavariable)
             (repetition_separator)))))))
+
+================================================================================
+Macro definitions: whitespace and comments between macro_rules, ! and the name (Reference: macros-by-example)
+================================================================================
+
+macro_rules ! m {
+    ($ x : expr, $ y : expr) => { $ x + $ y };
+}
+
+macro_rules /* comment */ ! n {
+    () => {};
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (macro_definition
+    name: (identifier)
+    (macro_rule
+      left: (token_tree_pattern
+        (token_binding_pattern
+          name: (metavariable)
+          type: (fragment_specifier))
+        (token_binding_pattern
+          name: (metavariable)
+          type: (fragment_specifier)))
+      right: (token_tree
+        (metavariable)
+        (metavariable))))
+  (macro_definition
+    (block_comment)
+    name: (identifier)
+    (macro_rule
+      left: (token_tree_pattern)
+      right: (token_tree))))
+
+================================================================================
+Macro definitions: the weak keyword macro_rules as an identifier (Reference: keywords, weak keywords)
+================================================================================
+
+let macro_rules = 1;
+macro_rules + 1;
+macro_rules(2);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    pattern: (identifier)
+    value: (integer_literal))
+  (expression_statement
+    (binary_expression
+      left: (identifier)
+      right: (integer_literal)))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        (integer_literal)))))
