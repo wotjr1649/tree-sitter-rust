@@ -15,6 +15,10 @@ Releases before this repository's own are the upstream tree-sitter/tree-sitter-r
 - `~` is accepted in macro token trees. Fix by mrorigo ([upstream #317](https://github.com/tree-sitter/tree-sitter-rust/pull/317)).
 - Attributes on struct pattern fields (`S { #[cfg(x)] a, .. }`). Fix by nrohilla-fibonacci ([upstream #319](https://github.com/tree-sitter/tree-sitter-rust/pull/319)).
 
+### Additions
+
+- A named `repetition_separator` node for the separator of a macro repetition (the `,` of `$($x),*`); it no longer includes surrounding whitespace. By Eduardo Díaz ([upstream #324](https://github.com/tree-sitter/tree-sitter-rust/pull/324)).
+
 ### Build and CI
 
 - Pin tree-sitter CLI 0.27.2 and regenerate with ABI 15. Parse trees are unchanged on every corpus input;
