@@ -1676,6 +1676,7 @@ module.exports = grammar({
       'union',
       'gen',
       'raw',
+      'safe',
     ), $.identifier),
 
     _type_identifier: $ => alias($.identifier, $.type_identifier),

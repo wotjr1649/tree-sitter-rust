@@ -9695,6 +9695,10 @@
           {
             "type": "STRING",
             "value": "raw"
+          },
+          {
+            "type": "STRING",
+            "value": "safe"
           }
         ]
       },
