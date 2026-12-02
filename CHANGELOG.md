@@ -13,6 +13,7 @@ Releases before this repository's own are the upstream tree-sitter/tree-sitter-r
 - Integer and float literals consume any identifier suffix, as rustc's lexer does, so `123c"foo"` is a suffixed literal followed by a string instead of `123` and a C string. Fix by Dnreikronos ([upstream #304](https://github.com/tree-sitter/tree-sitter-rust/pull/304)).
 - `<=` after a type cast (`i as T <= f`) is a comparison instead of the start of type arguments. Fix by Per Larsen ([upstream #312](https://github.com/tree-sitter/tree-sitter-rust/pull/312)).
 - `~` is accepted in macro token trees. Fix by mrorigo ([upstream #317](https://github.com/tree-sitter/tree-sitter-rust/pull/317)).
+- Attributes on struct pattern fields (`S { #[cfg(x)] a, .. }`). Fix by nrohilla-fibonacci ([upstream #319](https://github.com/tree-sitter/tree-sitter-rust/pull/319)).
 
 ### Build and CI
 
