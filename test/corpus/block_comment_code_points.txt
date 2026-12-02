@@ -168,7 +168,7 @@ fn f() {}
     body: (block)))
 
 ================================================================================
-Block comment code points: slash-before-star-uncounted-ends-valid-comment-early
+Block comment code points: slash-before-star-counts-as-nested-opening
 ================================================================================
 
 /* 是个 //* */ */
@@ -178,7 +178,6 @@ fn f() {}
 
 (source_file
   (block_comment)
-  (ERROR)
   (function_item
     name: (identifier)
     parameters: (parameters)
