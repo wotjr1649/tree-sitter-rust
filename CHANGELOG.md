@@ -17,6 +17,7 @@ Releases before this repository's own are the upstream tree-sitter/tree-sitter-r
 - Unit structs with a where clause (`struct S<T> where T: Copy;`). Fix by may ([upstream #271](https://github.com/tree-sitter/tree-sitter-rust/pull/271)).
 - `unsafe extern` blocks and `safe`/`unsafe` functions and statics in them (Rust 2024), without a grammar conflict. Fix by may ([upstream #256](https://github.com/tree-sitter/tree-sitter-rust/pull/256)).
 - Closure parameter lists accept a trailing comma (`|a, b,| a`). Fix by Antonin Delpeuch ([upstream #282](https://github.com/tree-sitter/tree-sitter-rust/pull/282)).
+- Underscores in `\u{...}` escapes of character and string literals (`'\u{1_F600}'`). Fix by Antonin Delpeuch ([upstream #283](https://github.com/tree-sitter/tree-sitter-rust/pull/283)).
 
 ### Additions
 
