@@ -30,6 +30,7 @@ Planned as v1.0.0, this repository's first release (not tagged yet).
 - A `\u{...}` escape in character and string literals accepts at most six hex digits (Reference: tokens, UNICODE_ESCAPE); longer escapes are errors.
 - A metavariable name is any identifier or keyword, including non-ASCII identifiers and raw identifiers (`$é`, `$r#type`), as MacroMatch in the Reference allows (macros-by-example).
 - A `\u{...}` escape must be a Unicode scalar value: values above U+10FFFF and surrogates (U+D800 to U+DFFF) are errors (Reference: tokens, UNICODE_ESCAPE).
+- The braceless `\uXXXX` escape, which Rust does not have, is an error in character and string literals (Reference: tokens, UNICODE_ESCAPE).
 
 ### Additions
 
