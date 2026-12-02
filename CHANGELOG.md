@@ -5,6 +5,10 @@ Releases before this repository's own are the upstream tree-sitter/tree-sitter-r
 
 ## Unreleased
 
+### Fixes
+
+- Block comments compare full code points, so a non-ASCII character whose low byte is `/`, `*` or `!` no longer acts as a delimiter or documentation marker. Trees of comments containing such characters change, including some that parsed without an error before. Fix by JZYFC ([upstream #316](https://github.com/tree-sitter/tree-sitter-rust/pull/316)); regression cases from go-treesitter's [scanner patch](https://github.com/wotjr1649/go-treesitter/blob/main/tools/gen/patches/rust/0001-block-comment-code-points.patch).
+
 ### Build and CI
 
 - Pin tree-sitter CLI 0.27.2 and regenerate with ABI 15. Parse trees are unchanged on every corpus input;
