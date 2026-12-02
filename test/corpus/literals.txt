@@ -262,20 +262,67 @@ Unicode escapes with up to six hex digits (Reference: tokens, UNICODE_ESCAPE)
       (escape_sequence))))
 
 ================================================================================
-Unicode escapes with more than six hex digits are errors (Reference: tokens, UNICODE_ESCAPE)
+Unicode escapes: more than six hex digits in a character literal are an error (Reference: tokens, UNICODE_ESCAPE)
+:error
 ================================================================================
 
 '\u{1234567}';
+
+--------------------------------------------------------------------------------
+
+================================================================================
+Unicode escapes: more than six hex digits in a string literal are an error (Reference: tokens, UNICODE_ESCAPE)
+:error
+================================================================================
+
 "\u{0000000}";
+
+--------------------------------------------------------------------------------
+================================================================================
+Unicode escapes up to U+10FFFF outside the surrogates (Reference: tokens, UNICODE_ESCAPE)
+================================================================================
+
+'\u{D7FF}';
+'\u{E000}';
+'\u{10_FFFF}';
+"\u{0_0D7FF}";
 
 --------------------------------------------------------------------------------
 
 (source_file
-  (ERROR
-    (UNEXPECTED '7')
-    (integer_literal))
-  (empty_statement)
-  (ERROR
-    (UNEXPECTED '0')
-    (integer_literal))
-  (empty_statement))
+  (expression_statement
+    (char_literal))
+  (expression_statement
+    (char_literal))
+  (expression_statement
+    (char_literal))
+  (expression_statement
+    (string_literal
+      (escape_sequence))))
+
+================================================================================
+Unicode escapes: a surrogate in a character literal is an error (Reference: tokens, UNICODE_ESCAPE)
+:error
+================================================================================
+
+'\u{D800}';
+
+--------------------------------------------------------------------------------
+
+================================================================================
+Unicode escapes: a surrogate in a string literal is an error (Reference: tokens, UNICODE_ESCAPE)
+:error
+================================================================================
+
+"\u{DFFF}";
+
+--------------------------------------------------------------------------------
+
+================================================================================
+Unicode escapes: a value above U+10FFFF is an error (Reference: tokens, UNICODE_ESCAPE)
+:error
+================================================================================
+
+'\u{110000}';
+
+--------------------------------------------------------------------------------

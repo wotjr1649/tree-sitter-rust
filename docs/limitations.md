@@ -22,6 +22,4 @@ literal suffixes) use the exact XID properties.
 
 ## Literals
 
-- The value of a `\u{...}` escape is not checked: escapes above U+10FFFF and surrogates are accepted
-  ([tokens](https://doc.rust-lang.org/reference/tokens.html), UNICODE_ESCAPE).
 - The form `\uXXXX` without braces, which Rust does not have, is accepted in character and string literals.

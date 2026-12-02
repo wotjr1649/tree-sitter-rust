@@ -30,6 +30,16 @@ const PREC = {
   closure: -1,
 };
 
+// UNICODE_ESCAPE (Reference: tokens): one to six hex digits, each optionally followed by `_`, whose value is a
+// Unicode scalar value: at most U+10FFFF and not a surrogate (U+D800 to U+DFFF). Leading zeros count as digits.
+const HEX_DIGIT = '[0-9a-fA-F]_*';
+const UNICODE_ESCAPE_4 = `([0-9a-cA-CeEfF]_*(${HEX_DIGIT}){3}|[dD]_*[0-7]_*(${HEX_DIGIT}){2})`;
+const UNICODE_ESCAPE_5 = `(0_*${UNICODE_ESCAPE_4}|[1-9a-fA-F]_*(${HEX_DIGIT}){4})`;
+const UNICODE_ESCAPE_6 = `(0_*${UNICODE_ESCAPE_5}|1_*0_*(${HEX_DIGIT}){4})`;
+const UNICODE_ESCAPE = new RegExp(
+  `u\\{((${HEX_DIGIT}){1,3}|${UNICODE_ESCAPE_4}|${UNICODE_ESCAPE_5}|${UNICODE_ESCAPE_6})\\}`,
+);
+
 const numericTypes = [
   'u8',
   'i8',
@@ -1587,7 +1597,7 @@ module.exports = grammar({
         seq('\\', choice(
           /[^xu]/,
           /u[0-9a-fA-F]{4}/,
-          /u\{([0-9a-fA-F]_*){1,6}\}/,
+          UNICODE_ESCAPE,
           /x[0-9a-fA-F]{2}/,
         )),
         /[^\\']/,
@@ -1600,7 +1610,7 @@ module.exports = grammar({
         choice(
           /[^xu]/,
           /u[0-9a-fA-F]{4}/,
-          /u\{([0-9a-fA-F]_*){1,6}\}/,
+          UNICODE_ESCAPE,
           /x[0-9a-fA-F]{2}/,
         ),
       )),

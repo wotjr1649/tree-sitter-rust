@@ -29,6 +29,7 @@ Planned as v1.0.0, this repository's first release (not tagged yet).
 - Struct patterns accept generic arguments on the last path segment (`let Foo::<T> { a } = x;`), as tuple struct patterns already did (Reference: patterns, struct patterns).
 - A `\u{...}` escape in character and string literals accepts at most six hex digits (Reference: tokens, UNICODE_ESCAPE); longer escapes are errors.
 - A metavariable name is any identifier or keyword, including non-ASCII identifiers and raw identifiers (`$é`, `$r#type`), as MacroMatch in the Reference allows (macros-by-example).
+- A `\u{...}` escape must be a Unicode scalar value: values above U+10FFFF and surrogates (U+D800 to U+DFFF) are errors (Reference: tokens, UNICODE_ESCAPE).
 
 ### Additions
 
