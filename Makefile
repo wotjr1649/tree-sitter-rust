@@ -4,7 +4,7 @@ endif
 
 LANGUAGE_NAME := tree-sitter-rust
 HOMEPAGE_URL := https://github.com/wotjr1649/tree-sitter-rust
-VERSION := 0.24.2
+VERSION := 1.0.0
 
 # repository
 SRC_DIR := src
