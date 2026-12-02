@@ -23,7 +23,7 @@ license.text = "MIT"
 readme = "README.md"
 
 [project.urls]
-Homepage = "https://github.com/tree-sitter/tree-sitter-rust"
+Homepage = "https://github.com/wotjr1649/tree-sitter-rust"
 
 [project.optional-dependencies]
 core = ["tree-sitter~=0.22"]

@@ -2,24 +2,24 @@ name: Lint
 
 on:
   push:
-    branches: [master]
-    paths:
-      - grammar.js
+    branches: [main]
   pull_request:
-    paths:
-      - grammar.js
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       - name: Set up Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           cache: npm
-          node-version: ${{vars.NODE_VERSION}}
+          node-version: ${{ vars.NODE_VERSION || 'lts/*' }}
       - name: Install modules
         run: npm ci --legacy-peer-deps
       - name: Run ESLint
