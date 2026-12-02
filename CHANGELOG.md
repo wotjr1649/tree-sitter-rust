@@ -26,6 +26,10 @@ Releases before this repository's own are the upstream tree-sitter/tree-sitter-r
 - A named `repetition_separator` node for the separator of a macro repetition (the `,` of `$($x),*`); it no longer includes surrounding whitespace. By Eduardo Díaz ([upstream #324](https://github.com/tree-sitter/tree-sitter-rust/pull/324)).
 - `_declaration_statement` is a supertype again (no longer inlined), so queries can match `(_declaration_statement)` and `src/node-types.json` lists it. By Antonin Delpeuch ([upstream #295](https://github.com/tree-sitter/tree-sitter-rust/pull/295)).
 
+### Documentation
+
+- `docs/upstream-prs.md` records every open upstream pull request reviewed on 2026-12-02 and the decision taken.
+
 ### Build and CI
 
 - Pin tree-sitter CLI 0.27.2 and regenerate with ABI 15. Parse trees are unchanged on every corpus input;
