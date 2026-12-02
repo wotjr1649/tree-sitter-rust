@@ -1,0 +1,86 @@
+================================================================================
+Whitespace: left-to-right and right-to-left marks separate tokens (Reference: whitespace)
+================================================================================
+
+let‎x‏= 1;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    pattern: (identifier)
+    value: (integer_literal)))
+
+================================================================================
+Whitespace: next line, line separator and paragraph separator (Reference: whitespace)
+================================================================================
+
+letx = 1;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    pattern: (identifier)
+    value: (integer_literal)))
+
+================================================================================
+Whitespace: a no-break space is not whitespace (Reference: whitespace)
+================================================================================
+
+let x = 1;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (ERROR
+      (UNEXPECTED 160))
+    pattern: (identifier)
+    value: (integer_literal)))
+
+================================================================================
+Float literals: a period followed by a non-ASCII XID_Start character is not part of the literal (Reference: tokens, FLOAT_LITERAL)
+================================================================================
+
+1.é;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (field_expression
+      value: (integer_literal)
+      field: (field_identifier))))
+
+================================================================================
+Literal suffixes: suffixes that start with a non-ASCII XID_Start character (Reference: tokens, SUFFIX)
+================================================================================
+
+m!(1é 1.0é);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (macro_invocation
+      macro: (identifier)
+      (token_tree
+        (integer_literal)
+        (float_literal)))))
+
+================================================================================
+Character literals: a Unicode escape starts with a hex digit (Reference: tokens, UNICODE_ESCAPE)
+================================================================================
+
+'\u{_1}';
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (ERROR
+    (label
+      (ERROR
+        (UNEXPECTED '_'))
+      (identifier)))
+  (empty_statement))

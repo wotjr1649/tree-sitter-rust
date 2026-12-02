@@ -1,8 +1,6 @@
 #include "tree_sitter/alloc.h"
 #include "tree_sitter/parser.h"
 
-#include <wctype.h>
-
 enum TokenType {
     STRING_CONTENT,
     STRING_CLOSE,
@@ -40,7 +38,25 @@ void tree_sitter_rust_external_scanner_deserialize(void *payload, const char *bu
     }
 }
 
-static inline bool is_num_char(int32_t c) { return c == '_' || iswdigit(c); }
+// Whitespace is the Pattern_White_Space set (Reference: whitespace). The C library's isw* functions
+// depend on the platform and locale, so the scanner classifies characters itself.
+static inline bool is_whitespace(int32_t c) {
+    return c == ' ' || (c >= '\t' && c <= '\r') || c == 0x85 || c == 0x200E || c == 0x200F || c == 0x2028 ||
+           c == 0x2029;
+}
+
+static inline bool is_dec_digit(int32_t c) { return c >= '0' && c <= '9'; }
+
+// shortcut: every non-ASCII code point except whitespace counts as XID_Start; valid Rust has no other
+// non-ASCII characters outside literals and comments, so only error trees can differ from rustc. Use the
+// Unicode XID tables if error trees must match rustc.
+static inline bool is_ident_start(int32_t c) {
+    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_' || (c >= 0x80 && !is_whitespace(c));
+}
+
+static inline bool is_ident_continue(int32_t c) { return is_ident_start(c) || is_dec_digit(c); }
+
+static inline bool is_num_char(int32_t c) { return c == '_' || is_dec_digit(c); }
 
 static inline void advance(TSLexer *lexer) { lexer->advance(lexer, false); }
 
@@ -133,8 +149,8 @@ static inline bool process_float_literal(TSLexer *lexer) {
     if (lexer->lookahead == '.') {
         has_fraction = true;
         advance(lexer);
-        if (iswalpha(lexer->lookahead) || lexer->lookahead == '_') {
-            // The dot is followed by a letter or _: 1.max(2) => not a float but an integer
+        if (is_ident_start(lexer->lookahead)) {
+            // The dot is followed by _ or XID_Start: 1.max(2) => not a float but an integer
             return false;
         }
 
@@ -170,9 +186,9 @@ static inline bool process_float_literal(TSLexer *lexer) {
     }
 
     // Consume any identifier-like suffix (e.g., f64, u32, or unknown suffixes like 'c')
-    if (iswalpha(lexer->lookahead) || lexer->lookahead == '_') {
+    if (is_ident_start(lexer->lookahead)) {
         advance(lexer);
-        while (iswalnum(lexer->lookahead) || lexer->lookahead == '_') {
+        while (is_ident_continue(lexer->lookahead)) {
             advance(lexer);
         }
         lexer->mark_end(lexer);
@@ -376,7 +392,7 @@ bool tree_sitter_rust_external_scanner_scan(void *payload, TSLexer *lexer, const
         return process_line_doc_content(lexer);
     }
 
-    while (iswspace(lexer->lookahead)) {
+    while (is_whitespace(lexer->lookahead)) {
         skip(lexer);
     }
 
@@ -393,7 +409,7 @@ bool tree_sitter_rust_external_scanner_scan(void *payload, TSLexer *lexer, const
         return scan_raw_string_end(scanner, lexer);
     }
 
-    if (valid_symbols[FLOAT_LITERAL] && iswdigit(lexer->lookahead)) {
+    if (valid_symbols[FLOAT_LITERAL] && is_dec_digit(lexer->lookahead)) {
         return process_float_literal(lexer);
     }
 
