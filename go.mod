@@ -1,4 +1,4 @@
-module github.com/tree-sitter/tree-sitter-rust
+module github.com/wotjr1649/tree-sitter-rust
 
 go 1.22
 
