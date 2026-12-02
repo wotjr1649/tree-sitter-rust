@@ -22,6 +22,7 @@ Releases before this repository's own are the upstream tree-sitter/tree-sitter-r
 ### Additions
 
 - A named `repetition_separator` node for the separator of a macro repetition (the `,` of `$($x),*`); it no longer includes surrounding whitespace. By Eduardo Díaz ([upstream #324](https://github.com/tree-sitter/tree-sitter-rust/pull/324)).
+- `_declaration_statement` is a supertype again (no longer inlined), so queries can match `(_declaration_statement)` and `src/node-types.json` lists it. By Antonin Delpeuch ([upstream #295](https://github.com/tree-sitter/tree-sitter-rust/pull/295)).
 
 ### Build and CI
 
