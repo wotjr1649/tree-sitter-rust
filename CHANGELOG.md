@@ -11,6 +11,7 @@ Releases before this repository's own are the upstream tree-sitter/tree-sitter-r
 - A `/*` right after a `/` inside a block comment (as in `//*`) opens a nested comment, as in rustc. Fix by kofta999 ([upstream #275](https://github.com/tree-sitter/tree-sitter-rust/pull/275)).
 - A method call on an integer literal whose name starts with `_` (`1._method()`) is no longer read as a float literal. Fix by may ([upstream #294](https://github.com/tree-sitter/tree-sitter-rust/pull/294)).
 - Integer and float literals consume any identifier suffix, as rustc's lexer does, so `123c"foo"` is a suffixed literal followed by a string instead of `123` and a C string. Fix by Dnreikronos ([upstream #304](https://github.com/tree-sitter/tree-sitter-rust/pull/304)).
+- `<=` after a type cast (`i as T <= f`) is a comparison instead of the start of type arguments. Fix by Per Larsen ([upstream #312](https://github.com/tree-sitter/tree-sitter-rust/pull/312)).
 
 ### Build and CI
 
