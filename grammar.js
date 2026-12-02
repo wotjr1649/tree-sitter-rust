@@ -62,7 +62,8 @@ module.exports = grammar({
   name: 'rust',
 
   extras: $ => [
-    /\s/,
+    // Pattern_White_Space (Reference: whitespace).
+    /[\t\n\v\f\r \u0085\u200E\u200F\u2028\u2029]/,
     $.line_comment,
     $.block_comment,
   ],
@@ -1559,7 +1560,7 @@ module.exports = grammar({
         /0b[01_]+/,
         /0o[0-7_]+/,
       ),
-      optional(choice(...numericTypes, /[a-zA-Z_]\w*/)),
+      optional(choice(...numericTypes, /[_\p{XID_Start}]\p{XID_Continue}*/)),
     )),
 
     string_literal: $ => seq(
@@ -1584,7 +1585,7 @@ module.exports = grammar({
         seq('\\', choice(
           /[^xu]/,
           /u[0-9a-fA-F]{4}/,
-          /u\{[0-9a-fA-F_]+\}/,
+          /u\{[0-9a-fA-F][0-9a-fA-F_]*\}/,
           /x[0-9a-fA-F]{2}/,
         )),
         /[^\\']/,
@@ -1597,7 +1598,7 @@ module.exports = grammar({
         choice(
           /[^xu]/,
           /u[0-9a-fA-F]{4}/,
-          /u\{[0-9a-fA-F_]+\}/,
+          /u\{[0-9a-fA-F][0-9a-fA-F_]*\}/,
           /x[0-9a-fA-F]{2}/,
         ),
       )),
