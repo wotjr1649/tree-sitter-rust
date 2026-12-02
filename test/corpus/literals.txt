@@ -262,24 +262,22 @@ Unicode escapes with up to six hex digits (Reference: tokens, UNICODE_ESCAPE)
       (escape_sequence))))
 
 ================================================================================
-Unicode escapes with more than six hex digits are errors (Reference: tokens, UNICODE_ESCAPE)
+Unicode escapes: more than six hex digits in a character literal are an error (Reference: tokens, UNICODE_ESCAPE)
+:error
 ================================================================================
 
 '\u{1234567}';
-"\u{0000000}";
 
 --------------------------------------------------------------------------------
 
-(source_file
-  (ERROR
-    (UNEXPECTED '7')
-    (integer_literal))
-  (empty_statement)
-  (ERROR
-    (UNEXPECTED '0')
-    (integer_literal))
-  (empty_statement))
+================================================================================
+Unicode escapes: more than six hex digits in a string literal are an error (Reference: tokens, UNICODE_ESCAPE)
+:error
+================================================================================
 
+"\u{0000000}";
+
+--------------------------------------------------------------------------------
 ================================================================================
 Unicode escapes up to U+10FFFF outside the surrogates (Reference: tokens, UNICODE_ESCAPE)
 ================================================================================
