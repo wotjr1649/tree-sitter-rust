@@ -120,7 +120,8 @@ Block comment code points: han-false-close-leaves-nested-comment-open
 --------------------------------------------------------------------------------
 
 (source_file
-  (block_comment))
+  (block_comment
+    (MISSING "*/")))
 
 ================================================================================
 Block comment code points: hangul-false-close-leaves-nested-comment-open
@@ -131,7 +132,8 @@ Block comment code points: hangul-false-close-leaves-nested-comment-open
 --------------------------------------------------------------------------------
 
 (source_file
-  (block_comment))
+  (block_comment
+    (MISSING "*/")))
 
 ================================================================================
 Block comment code points: han-false-close-extends-through-line-comment
@@ -192,7 +194,8 @@ fn f() {}
 --------------------------------------------------------------------------------
 
 (source_file
-  (ERROR))
+  (block_comment
+    (MISSING "*/")))
 
 ================================================================================
 Block comment code points: hangul-low-slash-before-real-nesting
@@ -203,7 +206,8 @@ Block comment code points: hangul-low-slash-before-real-nesting
 --------------------------------------------------------------------------------
 
 (source_file
-  (block_comment))
+  (block_comment
+    (MISSING "*/")))
 
 ================================================================================
 Block comment code points: hangul-false-nesting-hid-next-comment
