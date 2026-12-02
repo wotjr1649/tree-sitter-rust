@@ -434,3 +434,37 @@ macro_rules(2);
       function: (identifier)
       arguments: (arguments
         (integer_literal)))))
+
+================================================================================
+Macro metavariable names: keywords, non-ASCII and raw identifiers (Reference: macros-by-example, MacroMatch)
+================================================================================
+
+macro_rules! m {
+    ($fn:ident, $é:expr, $r#type:ty, $_x:tt) => { $fn $é $r#type $_x $crate };
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (macro_definition
+    name: (identifier)
+    (macro_rule
+      left: (token_tree_pattern
+        (token_binding_pattern
+          name: (metavariable)
+          type: (fragment_specifier))
+        (token_binding_pattern
+          name: (metavariable)
+          type: (fragment_specifier))
+        (token_binding_pattern
+          name: (metavariable)
+          type: (fragment_specifier))
+        (token_binding_pattern
+          name: (metavariable)
+          type: (fragment_specifier)))
+      right: (token_tree
+        (metavariable)
+        (metavariable)
+        (metavariable)
+        (metavariable)
+        (metavariable)))))
