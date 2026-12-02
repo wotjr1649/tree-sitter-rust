@@ -5,6 +5,10 @@ Releases before this repository's own are the upstream tree-sitter/tree-sitter-r
 
 ## Unreleased
 
+### Breaking changes
+
+- Whitespace and comments may separate `macro_rules`, `!` and the macro name, and `$` and a metavariable name, as in the Reference (macros-by-example). Approach from upstream PR 297 by Erick Tryzelaar. Migration: the anonymous node `"macro_rules!"` is now two nodes, `"macro_rules"` and `"!"`; queries that match `"macro_rules!"` must match `"macro_rules"` instead (`queries/highlights.scm` is updated). `metavariable` is no longer a leaf: it has an anonymous `"$"` child followed by the hidden name token; its text and range are unchanged, so code that reads a metavariable's text is unaffected unless the source puts whitespace after `$`. `macro_rules` remains usable as an identifier (it is a weak keyword).
+
 ### Fixes
 
 - Block comments compare full code points, so a non-ASCII character whose low byte is `/`, `*` or `!` no longer acts as a delimiter or documentation marker. Trees of comments containing such characters change, including some that parsed without an error before. Fix by JZYFC ([upstream #316](https://github.com/tree-sitter/tree-sitter-rust/pull/316)); regression cases from go-treesitter's [scanner patch](https://github.com/wotjr1649/go-treesitter/blob/main/tools/gen/patches/rust/0001-block-comment-code-points.patch).
