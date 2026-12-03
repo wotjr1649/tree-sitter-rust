@@ -15,8 +15,8 @@ adopted. Rust code uses it through `bindings/rust` as a git dependency, with the
   tree-sitter release (`gh release view -R tree-sitter/tree-sitter`). Move it in its own PR: regenerate, compare full
   CSTs on the corpus inputs and record generated-code differences. Identical trees are a patch release; otherwise follow
   the SemVer rules below.
-- The ABI is in `ci/tree-sitter-abi.txt`; the CI generate command reads it. Binding runtime lower bounds are in the
-  binding manifests (for Rust, the `tree-sitter` dev-dependency and `tree-sitter-language` in `Cargo.toml`).
+- The ABI is in `ci/tree-sitter-abi.txt`; the CI generate command reads it. The Rust binding's runtime lower bounds are the
+  `tree-sitter` dev-dependency and `tree-sitter-language` in `Cargo.toml`.
   Changing the ABI or a runtime lower bound needs the owner's approval and a major release.
 - CI's node types contract (`scripts/check-node-types.mjs`) compares `src/node-types.json` with the pull request's
   base. A failure is a breaking schema change: it needs the owner's approval, a major release and migration notes.
@@ -30,6 +30,8 @@ adopted. Rust code uses it through `bindings/rust` as a git dependency, with the
   - PATCH: build, tooling and documentation changes, and a CLI-pin move with identical trees.
 - The release PR sets the release version in every manifest and its own lockfile entry, including `tree-sitter.json`
   `metadata.version`, and regenerates `src/` because `src/parser.c` embeds that version. Fix PRs change none of them.
+- Maintenance mode (ADR-0002): v1.0.0 is released and development is finished. Only the Rust binding is kept; do not
+  re-add C, Go, Node, Python or Swift bindings or their build files. Dependabot checks monthly.
 - Keep the grammar name `rust` and the C symbol `tree_sitter_rust`.
 - Start each fix with a failing corpus case and cite its evidence so the change can be checked against the case that
   motivated it. Keep existing corpus tests passing unless the fix intentionally changes their expectations and records

@@ -3,6 +3,13 @@
 Releases before this repository's own are the upstream tree-sitter/tree-sitter-rust releases up to v0.24.2
 (see NOTICE).
 
+## Unreleased
+
+### Build and CI
+
+- Removed the C, Go, Node, Python and Swift bindings and their build files; only `bindings/rust` remains
+  (ADR-0002). CI tests the Rust binding only; Dependabot checks monthly.
+
 ## 1.0.0
 
 The first release of this repository. It continues tree-sitter/tree-sitter-rust v0.24.2 (commit `77a3747`), with
