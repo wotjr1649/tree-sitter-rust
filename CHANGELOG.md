@@ -5,6 +5,12 @@ Releases before this repository's own are the upstream tree-sitter/tree-sitter-r
 
 ## Unreleased
 
+### Fixed
+
+- A macro invocation whose name is a primitive type name (`i32!(1)`, `str![]`, `bool!{}`) parses instead of failing;
+  rustc accepts these names (they are not keywords). The name is an `identifier`, as for any other macro. The trees of
+  input that parsed before are unchanged.
+
 ### Build and CI
 
 - Removed the C, Go, Node, Python and Swift bindings and their build files; only `bindings/rust` remains

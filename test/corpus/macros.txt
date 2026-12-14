@@ -468,3 +468,36 @@ macro_rules! m {
         (metavariable)
         (metavariable)
         (metavariable)))))
+
+================================================================================
+Macro invocation - name of a primitive type
+================================================================================
+
+i32!(1);
+str![];
+bool!{};
+std::str!(x);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (macro_invocation
+      (identifier)
+      (token_tree
+        (integer_literal))))
+  (expression_statement
+    (macro_invocation
+      (identifier)
+      (token_tree)))
+  (expression_statement
+    (macro_invocation
+      (identifier)
+      (token_tree)))
+  (expression_statement
+    (macro_invocation
+      (scoped_identifier
+        (identifier)
+        (identifier))
+      (token_tree
+        (identifier)))))
