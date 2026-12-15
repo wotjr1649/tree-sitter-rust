@@ -3,18 +3,23 @@
 Releases before this repository's own are the upstream tree-sitter/tree-sitter-rust releases up to v0.24.2
 (see NOTICE).
 
-## Unreleased
+## 1.1.0
 
 ### Fixed
 
 - A macro invocation whose name is a primitive type name (`i32!(1)`, `str![]`, `bool!{}`) parses instead of failing;
   rustc accepts these names (they are not keywords). The name is an `identifier`, as for any other macro. The trees of
-  input that parsed before are unchanged.
+  input that parsed before are unchanged (#33).
 
 ### Build and CI
 
 - Removed the C, Go, Node, Python and Swift bindings and their build files; only `bindings/rust` remains
-  (ADR-0002). CI tests the Rust binding only; Dependabot checks monthly.
+  (ADR-0002). CI tests the Rust binding only; Dependabot checks monthly (#32).
+
+### Documentation
+
+- AGENTS.md no longer says that development is finished: maintenance mode means no new features, and owner-approved
+  fixes are released under the SemVer rules (#34).
 
 ## 1.0.0
 
