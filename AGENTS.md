@@ -30,8 +30,9 @@ adopted. Rust code uses it through `bindings/rust` as a git dependency, with the
   - PATCH: build, tooling and documentation changes, and a CLI-pin move with identical trees.
 - The release PR sets the release version in every manifest and its own lockfile entry, including `tree-sitter.json`
   `metadata.version`, and regenerates `src/` because `src/parser.c` embeds that version. Fix PRs change none of them.
-- Maintenance mode (ADR-0002): v1.0.0 is released and development is finished. Only the Rust binding is kept; do not
-  re-add C, Go, Node, Python or Swift bindings or their build files. Dependabot checks monthly.
+- Maintenance mode (ADR-0002): no new features. Fixes are made in owner-approved pull requests and released under the
+  SemVer rules above (v1.1.0 added the fix for macro names that look like primitive types). Only the Rust binding is
+  kept; do not re-add C, Go, Node, Python or Swift bindings or their build files. Dependabot checks monthly.
 - Keep the grammar name `rust` and the C symbol `tree_sitter_rust`.
 - Start each fix with a failing corpus case and cite its evidence so the change can be checked against the case that
   motivated it. Keep existing corpus tests passing unless the fix intentionally changes their expectations and records
