@@ -1009,6 +1009,8 @@ module.exports = grammar({
         $.scoped_identifier,
         $.identifier,
         $._reserved_identifier,
+        // A macro may be named like a primitive type (`i32!(1)`, `str![]`): they are not keywords.
+        alias(choice(...primitiveTypes), $.identifier),
       )),
       '!',
       alias($.delim_token_tree, $.token_tree),
