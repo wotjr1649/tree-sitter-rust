@@ -3,6 +3,15 @@
 Releases before this repository's own are the upstream tree-sitter/tree-sitter-rust releases up to v0.24.2
 (see NOTICE).
 
+## Unreleased
+
+### Build and CI
+
+- Moved the pinned tree-sitter CLI (`devDependencies.tree-sitter-cli`) from 0.27.2 to 0.27.3 and regenerated `src/`.
+  The only generated-code difference is the `src/tree_sitter/array.h` template (fixed-width integer types and an
+  overflow-safe `_compare_int`); `parser.c`, `grammar.json` and `node-types.json` are byte-identical. The full CSTs of
+  all 204 corpus and example inputs are identical. Patch class: no version changes (#36).
+
 ## 1.1.0
 
 ### Fixed
